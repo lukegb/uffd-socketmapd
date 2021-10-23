@@ -1,0 +1,12 @@
+[Unit]
+Description=Socket proxy for uffd mail alias lookup
+PartOf=socketmap-proxy@%i.service
+
+[Socket]
+ListenStream=/run/socketmap-proxy/%I.sock
+SocketUser=postfix
+SocketGroup=postfix
+SocketMode=0640
+
+[Install]
+WantedBy=sockets.target
