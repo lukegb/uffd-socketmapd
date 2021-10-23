@@ -1,6 +1,6 @@
 [Unit]
 Description=Socket proxy for uffd mail alias lookup
-PartOf=socketmap-proxy@%i.service
+PartOf=uffd-socketmap@%i.service
 
 [Socket]
 ListenStream=/run/socketmap-proxy/%I.sock
