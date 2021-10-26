@@ -1,17 +1,19 @@
 [Unit]
-Description=Socketmap proxy for uffd mail alias lookup
+Description=Socketmap server to integrate uffd mail aliases with postfix
 After=network.target
 Before=postfix.service
+BindsTo=uffd-socketmap-postfix.socket
 
 [Service]
 ExecStart=/usr/bin/uffd-socketmap --socket-fd 3
 
 Restart=always
 RestartSec=10
-StandardOutput=syslog
-StandardError=syslog
-SyslogIdentifier=uffd-socketmap-%I
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=uffd-socketmap-postfix
 
+DynamicUser=true
 PrivateUsers=true
 CapabilityBoundingSet=
 NoNewPrivileges=true
@@ -34,9 +36,9 @@ PrivateTmp=true
 PrivateDevices=true
 SystemCallArchitectures=native
 SystemCallFilter=@system-service
+MemoryDenyWriteExecute=true
 
-EnvironmentFile=/etc/uffd-socketmap/defaults
-EnvironmentFile=/etc/uffd-socketmap/$I.env
+EnvironmentFile=/etc/uffd-socketmap-postfix.conf
 
 [Install]
 WantedBy=default.target

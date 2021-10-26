@@ -1,0 +1,4 @@
+server.py /usr/lib/uffd-socketmap/
+debian/contrib/uffd-socketmap-postfix.service /usr/lib/systemd/system/
+debian/contrib/uffd-socketmap-postfix.socket /usr/lib/systemd/system/
+debian/contrib/uffd-socketmap-postfix.conf /etc/

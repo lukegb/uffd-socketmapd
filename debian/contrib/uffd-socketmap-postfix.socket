@@ -1,0 +1,11 @@
+[Unit]
+Description=Socketmap server to integrate uffd mail aliases with postfix
+
+[Socket]
+ListenStream=/var/spool/postfix/uffd-socketmap.sock
+SocketUser=postfix
+SocketGroup=postfix
+SocketMode=0640
+
+[Install]
+WantedBy=sockets.target

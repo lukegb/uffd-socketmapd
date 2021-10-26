@@ -1,0 +1,16 @@
+Source: uffd-socketmap
+Section: python
+Priority: optional
+Maintainer: CCCV <it@cccv.de>
+Build-Depends:
+ debhelper-compat (= 12),
+Standards-Version: 4.5.0
+Homepage: https://git.cccv.de/uffd/socketmap-proxy
+Vcs-Git: https://git.cccv.de/uffd/socketmap-proxy.git
+
+Package: uffd-socketmap
+Architecture: all
+Depends:
+ ${misc:Depends},
+ python3-requests,
+Description: Socketmap server to integrate uffd mail aliases with postfix
