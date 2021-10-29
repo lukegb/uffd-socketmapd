@@ -74,6 +74,8 @@ class TestSocketmapsRequestHandler(unittest.TestCase):
 			'multitest@example.com': ['test1@example.com', 'test2@example.com'],
 			'@example.com': ['catchall@example.com'],
 			'user-only': ['user-only@example.com'],
+			'test+ext@example.com': ['test-ext@example.com'],
+			'ext@example.com': ['ext+ext@example.com'],
 		})
 		RequestHandler = make_requesthandler(api)
 		request = b'24:virtual test@example.com,'
@@ -108,6 +110,18 @@ class TestSocketmapsRequestHandler(unittest.TestCase):
 
 		request = b'29:virtual user-only@example.com,'
 		response = b'24:OK user-only@example.com,'
+		conn = MockConnection(request, 4096)
+		RequestHandler(conn, '', None).handle()
+		self.assertEqual(conn.sent, response)
+
+		request = b'28:virtual test+ext@example.com,'
+		response = b'23:OK test-ext@example.com,'
+		conn = MockConnection(request, 4096)
+		RequestHandler(conn, '', None).handle()
+		self.assertEqual(conn.sent, response)
+
+		request = b'27:virtual ext+ext@example.com,'
+		response = b'26:OK ext+ext+ext@example.com,'
 		conn = MockConnection(request, 4096)
 		RequestHandler(conn, '', None).handle()
 		self.assertEqual(conn.sent, response)
