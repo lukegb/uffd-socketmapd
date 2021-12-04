@@ -2,16 +2,16 @@
 Description=Socketmap server to integrate uffd mail aliases with postfix
 After=network.target
 Before=postfix.service
-BindsTo=uffd-socketmap-postfix.socket
+BindsTo=uffd-socketmapd-postfix.socket
 
 [Service]
-ExecStart=/usr/bin/uffd-socketmap --socket-fd 3
+ExecStart=/usr/sbin/uffd-socketmapd --socket-fd 3
 
 Restart=always
 RestartSec=10
 StandardOutput=journal
 StandardError=journal
-SyslogIdentifier=uffd-socketmap-postfix
+SyslogIdentifier=uffd-socketmapd-postfix
 
 DynamicUser=true
 PrivateUsers=true
@@ -38,7 +38,7 @@ SystemCallArchitectures=native
 SystemCallFilter=@system-service
 MemoryDenyWriteExecute=true
 
-EnvironmentFile=/etc/uffd-socketmap-postfix.conf
+EnvironmentFile=/etc/uffd-socketmapd-postfix.conf
 
 [Install]
 WantedBy=default.target

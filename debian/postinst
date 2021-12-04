@@ -4,7 +4,7 @@ set -e
 
 case "$1" in
 	configure)
-		chmod 0640 /etc/uffd-socketmap-postfix.conf
+		chmod 0640 /etc/uffd-socketmapd-postfix.conf
 	;;
 
 	abort-upgrade|abort-remove|abort-deconfigure)

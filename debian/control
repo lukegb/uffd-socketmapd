@@ -1,14 +1,14 @@
-Source: uffd-socketmap
+Source: uffd-socketmapd
 Section: python
 Priority: optional
 Maintainer: CCCV <it@cccv.de>
 Build-Depends:
  debhelper-compat (= 12),
 Standards-Version: 4.5.0
-Homepage: https://git.cccv.de/uffd/socketmap-proxy
-Vcs-Git: https://git.cccv.de/uffd/socketmap-proxy.git
+Homepage: https://git.cccv.de/uffd/uffd-socketmapd
+Vcs-Git: https://git.cccv.de/uffd/uffd-socketmapd.git
 
-Package: uffd-socketmap
+Package: uffd-socketmapd
 Architecture: all
 Depends:
  ${misc:Depends},
