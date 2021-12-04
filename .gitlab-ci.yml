@@ -14,7 +14,11 @@ before_script:
   - python3 -m pylint --version
   - python3 -m coverage --version
 
+.build:
+  stage: build
+
 build:apt:
+  extends: .build
   script:
   - ./debian/create_changelog.py uffd-socketmapd > debian/changelog
   - dpkg-buildpackage -us -uc
