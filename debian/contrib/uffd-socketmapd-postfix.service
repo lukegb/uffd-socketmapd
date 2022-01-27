@@ -36,7 +36,6 @@ PrivateTmp=true
 PrivateDevices=true
 SystemCallArchitectures=native
 SystemCallFilter=@system-service
-MemoryDenyWriteExecute=true
 
 EnvironmentFile=/etc/uffd-socketmapd-postfix.conf
 
