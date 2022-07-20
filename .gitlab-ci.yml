@@ -74,7 +74,9 @@ unittests:buster:
     - htmlcov
     expose_as: 'Coverage Report'
     reports:
-      #cobertura: coverage.xml
+      #coverage_report:
+      #  coverage_format: cobertura
+      #  path: coverage.xml
       junit: report.xml
   #coverage: '/^TOTAL.*\s+(\d+\%)$/'
 
@@ -93,7 +95,9 @@ unittests:bullseye:
     - htmlcov
     expose_as: 'Coverage Report'
     reports:
-      cobertura: coverage.xml
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage.xml
       junit: report.xml
   coverage: '/^TOTAL.*\s+(\d+\%)$/'
 
