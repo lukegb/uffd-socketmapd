@@ -30,6 +30,11 @@ class UffdAPI:
 		logger.debug('API getmails response for %s: %s', repr(mail_address), destinations)
 		return destinations
 
+	def resolve_remailer(self, orig_address):
+		'''Return real mail address for a given remailer mail address or None'''
+		result = self.get('/api/v1/resolve-remailer', orig_address=orig_address)
+		return result['address']
+
 # From https://cr.yp.to/proto/netstrings.txt
 #
 # Any string of 8-bit bytes may be encoded as [len]":"[string]",".
@@ -188,6 +193,12 @@ class SocketmapsRequestHandler(socketserver.BaseRequestHandler):
 			# matter, since Postfix internally processes lookup results as a
 			# comma-separated list.
 			return 'OK ' + ','.join(results)
+		if name == 'remailer_canonical':
+			domain = key.rsplit('@', 1)[-1]
+			result = self.api.resolve_remailer(key)
+			if result is None:
+				return 'NOTFOUND '
+			return 'OK ' + result
 		return 'PERM Unknown request name', logging.WARNING
 
 def make_requesthandler(api):
