@@ -35,6 +35,11 @@ class UffdAPI:
 		result = self.get('/api/v1/resolve-remailer', orig_address=orig_address)
 		return result['address']
 
+	def resolve_forwarder(self, orig_address):
+		'''Return real mail address for a given forwarder mail address or None'''
+		result = self.get('/api/v1/resolve-forwarder', orig_address=orig_address)
+		return result['address']
+
 # From https://cr.yp.to/proto/netstrings.txt
 #
 # Any string of 8-bit bytes may be encoded as [len]":"[string]",".
@@ -196,6 +201,12 @@ class SocketmapsRequestHandler(socketserver.BaseRequestHandler):
 		if name == 'remailer_canonical':
 			domain = key.rsplit('@', 1)[-1]
 			result = self.api.resolve_remailer(key)
+			if result is None:
+				return 'NOTFOUND '
+			return 'OK ' + result
+		if name == 'forwarder_canonical':
+			domain = key.rsplit('@', 1)[-1]
+			result = self.api.resolve_forwarder(key)
 			if result is None:
 				return 'NOTFOUND '
 			return 'OK ' + result
